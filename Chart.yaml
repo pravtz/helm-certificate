@@ -1,0 +1,5 @@
+apiVersion: v2
+name: giropops-senhas
+description: Chart para gerador de senhas para o sistema GiroPOPS
+version: 0.1.0 # Versão do chart
+appVersion: "0.1.0" # Versão da aplicação

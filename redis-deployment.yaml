@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.redis.name }} # esse nome deve ser único no namespace
+  namespace: giropops-senhas
+  labels:
+    app: {{ .Values.redis.labels.app }} # rótulo para identificar o deployment
+spec:
+  replicas: 1
+  selector: # seleciona os pods gerenciados por esse deployment
+    matchLabels:
+      app: {{ .Values.redis.labels.app }} # deve corresponder ao rótulo dos pods
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.redis.labels.app }} # rótulo para identificar os pods
+    spec:
+      containers:
+        - name: {{ .Values.redis.name }}
+          image: {{ .Values.redis.container.image }}
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "250m"

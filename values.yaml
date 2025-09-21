@@ -1,0 +1,44 @@
+giropopsSenhas:
+  name: giropops-senhas
+  labels:
+    app: giropops-senhas
+  replicas: 3
+  container:
+    containerName: giropops-senhas
+    image: pravtz/giropops-senhas:0.1.0
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "250m"
+  environment:
+    REDIS_HOST:
+      name: REDIS_HOST
+      value: redis
+  service:
+    name: giropops-senhas
+    type: ClusterIP
+    port: 5000
+    targetPort: 5000
+
+redis:
+  name: "redis"
+  container:
+    name: "redis"
+    image: "redis"
+  replicas: 1
+  labels:
+    app: "redis"
+  service:
+    name: "redis"
+    type: "ClusterIP"
+    port: 6379
+    targetPort: 6379
+  requests:
+    memory: "64Mi"
+    cpu: "50m"
+  limits:
+    memory: "128Mi"
+    cpu: "100m"
