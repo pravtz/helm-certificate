@@ -1,7 +1,6 @@
 deployments:
-  giropops:
+  giropops-senhas:
     name: giropops-senhas
-    namespace: giropops-senhas
     labels:
       app: giropops-senhas
     replicas: 3
@@ -17,7 +16,7 @@ deployments:
         memory: "256Mi"
         cpu: "250m"
     environment:
-      redishost:
+      REDIS_HOST:
         name: REDIS_HOST
         value: redis
   redis:
@@ -38,9 +37,9 @@ deployments:
         cpu: "100m"
 
 services:
-  giropops:
+  giropops-senhas:
     namespace: giropops-senhas
-    name: giropops
+    name: giropops-senhas
     type: ClusterIP
     port: 5000
     targetport: 5000
