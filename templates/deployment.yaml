@@ -1,0 +1,44 @@
+{{- range $component, $config := .Values.deployments }}
+apiVersion: apps/v1
+kind: Deployment
+metadata: # esse nome deve ser único no namespace
+  name: {{ $component }}
+  namespace: {{ $config.namespace }}
+  labels: # rótulo para identificar o deployment
+    app: {{ $config.labels.app }}
+spec:
+  replicas: {{ $config.replicas }} # número de réplicas do pod
+  strategy:
+    type: RollingUpdate # estratégia de atualização contínua, as outras opções são Recreate e OnDelete
+    rollingUpdate:
+      maxUnavailable: 1 # no máximo 1 pod indisponível durante a atualização
+      maxSurge: 1 # no máximo 1 pod adicional durante a atualização
+  selector: # seleciona os pods gerenciados por esse deployment
+    matchLabels:
+      app: {{ $config.labels.app }} # deve corresponder ao rótulo dos pods
+  template:
+    metadata:
+      labels:
+        app: {{ $config.labels.app }} # rótulo para identificar os pods
+    spec:
+      containers:
+        - name: {{ $component }}
+          image: {{ $config.container.image }}
+          ports:
+            - containerPort: {{ $config.container.port }}
+{{- if $config.environment }}
+          env:
+{{- range $envVar, $envConfig := $config.environment }}
+            - name: {{ $envConfig.name }}
+              value: {{ $envConfig.value }} 
+{{- end }}
+{{- end }}
+          resources:
+            requests:
+              memory: {{ $config.resources.requests.memory }}
+            limits:
+              cpu: {{ $config.resources.requests.cpu }}
+              memory: {{ $config.resources.limits.memory }}
+              cpu:  {{ $config.resources.limits.cpu }}
+---
+{{- end }}

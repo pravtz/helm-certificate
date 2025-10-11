@@ -1,0 +1,21 @@
+{{- range $service, $svcConfig := .Values.services }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $service }}
+  namespace: {{ $svcConfig.namespace }}
+  labels:
+    app: {{ $service }}
+spec:
+  type: {{ $svcConfig.type }} # tipo de serviço, pode ser ClusterIP, NodePort, LoadBalancer, etc.
+  selector:
+    app: {{ $service }} # deve corresponder ao rótulo dos pods
+  ports:
+    - protocol: TCP
+      port: {{ $svcConfig.port }} # porta do serviço
+      targetPort: {{ $svcConfig.targetport }} # porta do contêiner
+{{- if eq $svcConfig.type "NodePort" }}
+      nodePort: {{ $svcConfig.nodePort }} # porta do nó, deve estar entre 30000-32767
+{{- end }}
+---
+{{- end }}  
