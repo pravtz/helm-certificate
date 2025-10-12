@@ -1,0 +1,11 @@
+{{- range $component, $config := .Values.databases }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $component }}-database-config
+  namespace: {{ $config.namespace }}
+data:
+  app-config.yaml: |
+    {{- toYaml $config | nindent 4 }}
+---
+{{- end }}

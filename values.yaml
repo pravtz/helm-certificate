@@ -51,8 +51,16 @@ services:
     targetport: 6379
 observability:
   giropops-senhas:
+    namespace: giropops-senhas
     logging: true
     enabled: true
     metrics:
       enabled: true
       path: "/metrics"
+databases:
+  giropops-senhas:
+    namespace: giropops-senhas
+    mysql:
+      host: "mysql.svc.cluster.local"
+      port: 3306
+      name: "databasename"
