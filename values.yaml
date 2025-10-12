@@ -3,7 +3,7 @@ deployments:
     name: giropops-senhas
     labels:
       app: giropops-senhas
-    replicas: 3
+    # replicas: 3
     container:
       containerName: giropops-senhas
       image: pravtz/giropops-senhas:0.1.0
@@ -49,3 +49,10 @@ services:
     type: ClusterIP
     port: 6379
     targetport: 6379
+observability:
+  giropops-senhas:
+    logging: true
+    enabled: true
+    metrics:
+      enabled: true
+      path: "/metrics"
