@@ -1,0 +1,13 @@
+apiVersion: v1
+entries:
+  giropops-senhas:
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2025-10-13T00:58:19.149589972-03:00"
+    description: Chart para gerador de senhas para o sistema GiroPOPS
+    digest: ad9bf107925b70dcb26afde07f22f5e6bd4363f9a0df50a9b0febe2e214e8114
+    name: giropops-senhas
+    urls:
+    - https://pravtz.github.io/helm-certificate/giropops-senhas-0.1.0.tgz
+    version: 0.1.0
+generated: "2025-10-13T00:58:19.147245444-03:00"
