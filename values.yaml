@@ -3,7 +3,23 @@ deployments:
     name: giropops-senhas
     labels:
       app: giropops-senhas
+      env: dev
+      live: "true"
     # replicas: 3
+    ports:
+      - port: 5000
+        targetPort: 5000
+        containerPort: 5000
+        name: giropops
+        serviceType: nodeport
+        nodeport: 32500
+        protocol: TCP
+      - port: 8088
+        targetPort: 8088
+        containerPort: 8088
+        name: metrics
+        serviceType: ClusterIP
+        protocol: TCP
     container:
       containerName: giropops-senhas
       image: pravtz/giropops-senhas:0.1.0
@@ -26,8 +42,16 @@ deployments:
       image: "redis"
       port: 6379
     replicas: 1
+    ports:
+      - port: 6379
+        targetPort: 6379
+        containerPort: 6379
+        name: redis
+        protocol: TCP
     labels:
       app: "redis"
+      env: "dev"
+      live: "true"
     resources:
       requests:
         memory: "64Mi"
@@ -35,7 +59,6 @@ deployments:
       limits:
         memory: "128Mi"
         cpu: "100m"
-
 services:
   giropops-senhas:
     namespace: giropops-senhas

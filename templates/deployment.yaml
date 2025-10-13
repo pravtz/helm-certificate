@@ -4,8 +4,8 @@ kind: Deployment
 metadata: # esse nome deve ser único no namespace
   name: {{ $component }}
   namespace: {{ $config.namespace }}
-  labels: # rótulo para identificar o deployment
-    app: {{ $config.labels.app }}
+  labels: # rótulo para identificar o deployment 
+    {{- include "app.labels" $config | nindent 4 }}
 spec:
   replicas: {{ $config.replicas | default 2 }} # número de réplicas do pod
   strategy:
@@ -19,13 +19,13 @@ spec:
   template:
     metadata:
       labels:
-        app: {{ $config.labels.app }} # rótulo para identificar os pods
+        {{- include "app.labels" $config | nindent 8 }}
     spec:
       containers:
         - name: {{ $component }}
           image: {{ $config.container.image }}
           ports:
-            - containerPort: {{ $config.container.port }}
+            {{- include "app.ports" $config | nindent 12 }}
 {{- if $config.environment }}
           env:
 {{- range $envVar, $envConfig := $config.environment }}
@@ -34,11 +34,6 @@ spec:
 {{- end }}
 {{- end }}
           resources:
-            requests:
-              memory: {{ $config.resources.requests.memory }}
-            limits:
-              cpu: {{ $config.resources.requests.cpu }}
-              memory: {{ $config.resources.limits.memory }}
-              cpu:  {{ $config.resources.limits.cpu }}
+            {{- include "app.resources" $config | nindent 12 }}
 ---
 {{- end }}
